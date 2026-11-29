@@ -1,4 +1,5 @@
 
+#FUNCTION THAT ADDS A NEW ITEM TO PREEXISTING LIST
 def addtoinventory(dictionary: dict, key, value):
     dictionary[key] = value
 
@@ -7,11 +8,40 @@ tools = {}
 addtoinventory(tools, "pickaxe", ["A simple tool, could be used for woodcutting, but maybe combat", 10, 5])
 addtoinventory(tools, "sword", ["You had this sword for a while. It aged a bit, but it gets the job done", 30, 15])
 
-print(tools["pickaxe"][0])
-def iteminformation(dictionary: dict, key, targetvalue):
+# CREATES CONDITIONALS THAT MUST BE MET FOR ITEM INFORMATION FUNCTION TO WORK WHEN INPUTTING AN ITEM NAME
+# IF THE ITEM NAME CANNOT BE FOUND IN THE DICTIONARY, THIS WILL RETURN "item not found"
+def itemnamer(dictionary: dict, key):
     if key not in dictionary:
         return "item not found"
-    if targetvalue > len(dictionary) or targetvalue < 0:
-        return f"Invalid descriptor for {key}"
+    return key
+# PRINTS OUT ITEM NOT FOUND IF FUNCTION FAILS        
+item = itemnamer(tools, input("Enter the name of your item: "))
+if item == "item not found":
+    print(item)
+
+# CREATES CONDITIONALS THAT MUST BE MET FOR ITEM INFORMATION FUNCTION TO WORK WHEN INPUTTING WHAT INFORMATION USER WANTS ABOUT ITEM
+# IF THE INDEX THE USER INPUTS IS NOT IN THE KEY THE USER SELECTED, FUNCTION WILL RETURN IT NOT BEING A VALID DESCRIPTOR
+def descriptor(dictionary: dict, targetvalue):
+    if targetvalue == "0":
+        targetvalue = 0
+    elif targetvalue == "1":
+        targetvalue = 1
+    elif targetvalue == "2":
+        targetvalue = 2
+    else:
+        return "That's not a valid descriptor"
+    return targetvalue
+#THIS FUNCTION WILL ONLY RUN IF ITEM FUNCTION DIDNT FAIL
+if item != "item not found":
+    descriptor = descriptor(tools, input("What information would you like to know about this item? (0 for item description, 1 for item damage/health restoration, 2 for item durability): "))
+    # THIS WILL PRINT WHAT DESCRIPTOR FUNCTION RETURNED IF IT FAILED
+    if descriptor == "That's not a valid descriptor":
+        print(descriptor)
+
+# THIS RETURNS THE INFORMATION THE USER ASKED FOR BASED ON INFORMATION INPUTTED FROM PREVIOUS FUNCTIONS       
+def iteminformation(dictionary: dict, key, targetvalue):
     return dictionary[key][targetvalue]
-iteminformation(tools, "pickaxe", 0)
+
+# THE ITEMINFORMATION FUNCTION WILL ONLY RUN IF INFO FROM PREVIOUS FUNCTIONS IS VALID
+if item != "item not found" and descriptor != "That's not a valid descriptor":
+    print(iteminformation(tools, item, descriptor))
