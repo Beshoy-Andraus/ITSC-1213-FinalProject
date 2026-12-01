@@ -5,8 +5,13 @@ def addtoinventory(dictionary: dict, key, value):
 
 tools = {}
 
-addtoinventory(tools, "pickaxe", ["A simple tool, could be used for woodcutting, but maybe combat", 10, 5])
-addtoinventory(tools, "sword", ["You had this sword for a while. It aged a bit, but it gets the job done", 30, 15])
+addtoinventory(tools, "pickaxe", ["A simple tool, could be used for woodcutting, but maybe combat", 5, 10])
+addtoinventory(tools, "sword", ["You had this sword for a while. It aged a bit, but it gets the job done", 15, 30])
+#ARMOR HAS A DURABILITY OF 10; ALL HITS TAKEN WHILE ARMOR DOESNT EQUAL 0 WILL BE NEGATED. WHEN ARMOR HITS 0 IT WILL BREAK AND HEALTH REDUCTION WILL BEGIN
+addtoinventory(tools, "armor", ["Protects you from damage taken by any enemies or threats you may face during your travels.", 10, 0])
+addtoinventory(tools, "health potion", ["Adds to your health when its low. One time use.", 1, 5])
+addtoinventory(tools, "food", ["Adds to your health when its low. One time use.", 1, 2])
+addtoinventory(tools, "gold", ["Can be used for trading", 1, 0])
 
 # CREATES CONDITIONALS THAT MUST BE MET FOR ITEM INFORMATION FUNCTION TO WORK WHEN INPUTTING AN ITEM NAME
 # IF THE ITEM NAME CANNOT BE FOUND IN THE DICTIONARY, THIS WILL RETURN "item not found"
@@ -33,7 +38,7 @@ def descriptor(dictionary: dict, targetvalue):
     return targetvalue
 #THIS FUNCTION WILL ONLY RUN IF ITEM FUNCTION DIDNT FAIL
 if item != "item not found":
-    descriptor = descriptor(tools, input("What information would you like to know about this item? (0 for item description, 1 for item damage/health restoration, 2 for item durability): "))
+    descriptor = descriptor(tools, input("What information would you like to know about this item? (0 for item description, 1  for item durability: , 2 for item damage/health restoration/potion effect: "))
     # THIS WILL PRINT WHAT DESCRIPTOR FUNCTION RETURNED IF IT FAILED
     if descriptor == "That's not a valid descriptor":
         print(descriptor)
