@@ -1,4 +1,5 @@
 import random
+import textwrap
 from health import *
 from inventory import *
 from decoder import *
@@ -229,10 +230,10 @@ while current_scene not in ("Game Over", "victory"):
         if result.get("sword_ending"):
             if karma >= 0:
                 print("You grasp the sword.. After 2 firm pulls, you manage to pull it out of the ground! The blade shines beautifully in your hands. You’ve completed your adventure!")
-                current_scene == "victory"
+                current_scene = "victory"
             else:
                 print("You grasp the sword, and give it two hard pulls. It won’t budge. You try again and again but the sword seems stubborn. You become desperate, place two feet on either side, lean back, and pull as hard as you can. You pull until your arms go numb. You then grow tired, and fall flat on your back. As you lay, your overcome with massive guilt from every shameful action you’ve taken up to this point. Maybe the blade doesn’t choose you. Maybe you never deserved it. Sorrowfully, you walk back the way you came, though with a slight hope that one day, the time could come for you to weld it.")
-                current_scene == "Game Over"
+                current_scene = "Game Over"
         #updates bear flag if needed
         if "bear" in result:
             bear = result["bear"]
