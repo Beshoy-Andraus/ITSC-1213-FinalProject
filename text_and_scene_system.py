@@ -227,7 +227,7 @@ things = {
             "next_scene": "village"
         },
         "slap": {
-            "lines": "He looks at you with tears in his eyes, 'I suppose I deserve that for all the people I’ve scammed” he hands over 8 gold and leaves the village. You head back to the village entrance as you ponder what to do next.'",
+            "lines": "He looks at you with tears in his eyes, 'I suppose I deserve that for all the people I’ve scammed' he hands over 8 gold and leaves the village. You head back to the village entrance as you ponder what to do next.'",
             "gold_mod": 8,
             "tavern_closed": True,
             "next_scene": "village"
@@ -235,6 +235,114 @@ things = {
         "leave": {
             "lines": "You head back to the village entrance as you ponder what to do next.",
             "next_scene": "village"
+        }
+    },
+    "bread": {"eat":{"hp_mod": 3}},
+    "apple": {"eat":{"hp_mod": 1}},
+    "pie": {"eat":{"hp_mod": 5}},
+    "cliff": {
+        "intro": "Upon leaving the village, you stumble into a cliff. There’s no conceivable way to get up the mountain without climbing. Theres another pathway around it that might lead to the sword, but is covered in trees and is very dark, and danger could be lurking within.",
+        "inspect": {
+            "lines": "The mountain is very large, it will be very risky climbing it upfront",
+            "next_scene": None
+        },
+        "climb": {
+            "lines": "",
+            "climb_chance": True
+        },
+        "run": {
+            "lines": "You run around the mountain, into the darkness. You don’t have a clue what awaits you.",
+            "next_scene": "child"
+        }
+    },
+
+    "child": {
+        "intro": "You see a dark, small silhoulette within the forest, seemingly that of a child. He appears to be cutting wood.",
+        "intro_bear": "You hear a faint sound in the darkness of the forest. It sounds like the cries of a child.",
+        "talk": {
+            "lines": "You speak to the child. 'Oh, im just collecting some firewood for my dad. He’s a lumberjack. You might’ve met him before you came here. I hope I can get as great as he is one day.'",
+            "lines_bear": "You ask the child why he is crying. “My father, he died. I dont know what to do… where to go.” The child begins sobbing harder, and you asked how he died. The child utters the words, “Black bear”. You then hear a rustle of leaves from behind you.",
+            "next_scene": "golem",
+            "next_scene_bear": "bear_revenge"
+        },
+        "inspect": {
+            "lines": "You stare at the child. You notice the child's facial features & clothing looks similar to the lumberjacks, he must be the son of the lumberjack you met on the way here. The child starts growing uncomfortable from you just standing there, saying, “Um.. Hello? Who are you?”",
+            "lines_bear": "You stare at the child, he doesn't seem to be getting any better. You notice the child's facial features & clothing looks similar to the lumberjacks. Maybe this child is the son of the lumberjack? You then hear a rustle of leaves from behind you.",
+            "next_scene": None,
+            "next_scene_bear": "bear_revenge"
+        },
+        "run": {
+            "lines": "You ignore the child and continue to run deeper through the forest. The child appears indifferent from your sudden appearance, and continues cutting firewood.",
+            "lines_bear": "You run past the child swiftly, deciding to not waste time figuring out what was wrong. You hear mass movement on the left of you while you run through the forest, and large animal jumps out at you from the trees!",
+            "next_scene": "golem",
+            "next_scene_bear": "bear_revenge"
+        }
+    },
+
+    "bear_revenge": {
+        "intro": "The bear from earlier has found you! What should you do?",
+        "talk": {
+            "lines": "The bear isnt in the mood for conversation. He swiftly charges at you and bites you and threatens the child. Though the bear soon grows annoyed by the child's wailing screams & runs back into the trees. You sit down perplexed for a bit, with the child still screaming, and you eventually decide to simply continue through the pathway.",
+            "hp_mod": -3,
+            "next_scene": "golem"
+        },
+        "fight": {
+            "lines": "You attack the bear, driving it away from you and the child. You dont know how you did it, but you were successful. The child thanks you for saving him, but he still seems visibly upset. Nonetheless, this gives you strong moral pride.",
+            "karma_mod": 3,
+            "next_scene": "golem"
+        },
+        "run": {
+            "lines": "You try to evade the bear but it catches you and bites you and threatens the child. Though the bear soon grows annoyed by the child's wailing screams & runs back into the trees. You sit down perplexed for a bit, with the child still screaming, and you eventually decide to simply continue through the pathway.",
+            "hp_mod": -3,
+            "next_scene": "golem"
+        },
+        "inspect": {
+            "lines": "You stop in your tracks, feeling paralyzed, and attempt to observe the bear and the situation you’ve found yourself in. The bear doesn’t slow down his pursuit however, so he swiftly charges at you and bites you and threatens the child. Though the bear soon grows annoyed by the child's wailing screams & runs back into the trees. You sit down perplexed for a bit, with the child still screaming, and you eventually decide to simply continue through the pathway.",
+            "hp_mod": -3,
+            "next_scene": "golem"
+        }
+    },
+
+    "golem": {
+        "intro": "You’re almost through this hidden pathway, and you can visibly see a route that leads right to the sword. You are now out of the forest and find yourself on a green, flat plateau. The golden sword shines in front of you and you recognize you are atop the mountain, yet there is a large golem that blocks your path. What should you do?",
+        "inspect": {
+            "lines": "The golem is huge much larger than the lumberjack. Your not sure if you’d be able to take him with just a sword.",
+            "next_scene": None
+        },
+        "fight": {
+            "lines": "You swallow your fears & uncertainties, weild your sword and strike the golem. Your initial attempts at striking the golem prove ineffective, and you take a direct hit from his fist.",
+            "hp_mod": -4,
+            "golem_fight": True,
+            "next_scene": "sword"
+        },
+        "run": {
+            "lines": "You swiftly attempt to run past the golem.",
+            "golem_run": True
+        },
+        "talk": {
+            "lines": "You attempt to reason with the golem. The golem remains inanimate, it feels like talking to a brick wall. Though a wall that will punch you for getting too close.",
+            "next_scene": None
+        },
+        "slap": {
+            "lines": "You run up to the golem, jump as high as you can and slap the golem in its face. The golems head twists towards its back, serving as a distraction for you to run past him. By the time the golem readjusts it’s head position, you’ve already fled towards the direction of the sword.",
+            "next_scene": "sword"
+        }
+    },
+
+    "sword": {
+        "intro": "After all of your hard effort, and varying adventures, you finally find yourself upon the emerald mountain, staring in the golden glow of the blade. You walk over to it.",
+        "inspect": {
+            "lines": "The sword is beautiful, everything you’ve ever imagined it to be and more.",
+            "next_scene": None
+        },
+        "grab": {
+            "lines": "",
+            "sword_ending": True,
+            "next_scene": "Game Over"
+        },
+        "slap": {
+            "lines": "You run up to the sword and slap it. The sword instantly shoots out of the stone it resided in and floats towards you angrily. It telepathically communicates to you the words, “HOW DARE YOU?!”, turns on its side with its grip pointing towards your chest, and disrespectfully pushes you off of the side of the cliff, causing you to fall and injure your back. You don’t really know why you slapped it in the first place, but you suppose it was kinda funny.",
+            "next_scene": "Game Over"
         }
     }
 }

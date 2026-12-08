@@ -1,3 +1,4 @@
+import random
 from health import *
 from inventory import *
 from decoder import *
@@ -11,6 +12,9 @@ current_scene = "lady"
 bear = False
 combat = True
 intro = True
+sword_upgrade = False
+banned_baker = False
+tavern_closed = False
 #health
 max_health = 10
 health = 10
@@ -29,10 +33,25 @@ while current_scene != "Game Over":
     #get players next action
     user_in = input("\nWhat would you like to do? ")
     action, target = decode(user_in, things, current_scene)
+    result = None
+    #loop for part 2 of the game
+    if current_scene == "village" and target in things["village"]:
+        if target == "baker" and banned_baker:
+            print("As you approach the baker's stall he looks at you with a look of anger. 'I TOLD YOU TO GET OUT!' you quickly head back to the entrance of the village.")
+            continue
+        elif target == "tavern" and tavern_closed:
+            print("The tavern is empty. You quickly head back to the entrance of the village.")
+            continue
+        result = things["village"][target]
+    elif current_scene == "baker" and action == "buy" and target in things["baker"]:
+        result = things["baker"][target]
     #ensures command is valid for current scene
-    if target == current_scene and action in things[current_scene]:
+    elif target == current_scene and action in things[current_scene]:
         result = things[current_scene][action]
         #handles bear situations
+    elif target == "inventory" and action == "inspect":
+        display_inventory(inventory)
+    if result:
         if bear and "lines_bear" in result:
             print(result["lines_bear"])    
         else:
@@ -45,6 +64,72 @@ while current_scene != "Game Over":
                 addtoinventory(inventory, "bread", ["A nice fluffy loaf of bread", 3])
             else:
                 print("\nShe sees you on your way with a wave as you head into the forest at the base of the mountain.")
+        #handles blacksmith interaction
+        if result.get("blacksmith_upgrade"):
+            if sword_upgrade:
+                print("'I’m afraid there isn't much more I can do for that sword of yours.' You head back to the village entrance as you ponder what to do next.")
+            else:
+                answer = input("'That's a mighty fine sword you've got there; for a few gold I could reforge and sharpen it if you'd like.' (Spend 3 gold for a better sword, y/n)")
+                if answer.lower().strip() in ("yes", "y"):
+                    if inventory["gold"][1]>=3:
+                        use_item(inventory, "gold", 3)
+                        sword_upgrade = True
+                        print("You hand over your father's sword and 3 gold coins, and after an hour the blacksmith returns with the sword; it looks as if it were brand new. 'Pleasure doing business with you. Come again soon.' You head back to the village entrance as you ponder what to do next.")
+                    else:
+                        print("You do not have enough gold. You shake your head no and head back to the village entrance.")
+                else:
+                    print("'Ah, well, that's a shame; let me know if there's anything else you'd like to do.' You head back to the village entrance as you ponder what to do next.")
+        #baker interactions
+        if result.get("baker_talk"):
+            if inventory["gold"][1] > 0:
+                print("'Well, that's a mighty big money pouch you've got. Does anything here interest you.'")
+            else:
+                print("'It looks like you're low on funds right now; I’d go get some more coin first, then come back here and buy my wares.' You head back to the village entrance as you ponder what to do next.")
+                current_scene = "village"
+                intro = True
+                continue
+        if "buy_item" in result:
+            item_name, qty, cost = result["buy_item"]
+            if inventory["gold"][1] >= cost:
+                use_item(inventory, "gold", cost)
+                if item_name in inventory:
+                    inventory[item_name][1]+=qty
+                else:
+                    addtoinventory(inventory, item_name, ["Food", qty])
+            else:
+                print("It looks like you are lacking the coin right now, come back later when you have the proper coid. You head back the entrance as you ponder what to do next.")
+        if result.get("baker_banned"):
+            banned_baker = True
+        if result.get("tavern_closed"):
+            tavern_closed = True
+        if "gold_mod" in result:
+            inventory["gold"][1] += result["gold_mod"]
+        #tavern interactions
+        if result.get("tavern_gamble"):
+            answer = input(" ").lower().strip()
+            while answer in ("yes", "y"):
+                if inventory["gold"][1] <= 0:
+                    break
+                print("'Ah, perfect. The game is a simple coin flip; if you guess correctly, you double your money.'")
+                try:
+                    bet = int(input("'How much would you like to bet?' "))
+                except ValueError:
+                    print("Please enter a valid number.")
+                    continue
+                if bet <= 0 or bet > inventory["gold"][1]:
+                    print("You do not have that much money.")
+                    continue
+                guess = input("what would you like to bet on? (heads or tails)").lower().strip()
+                flip = random.choice(["heads", "tails"])
+                if guess == flip:
+                    inventory["gold"][1]+=bet
+                    answer = input("After looking at the results of the coin flip, with a look of annoyance, the man hands you double your money back. 'Ah, I suppose I can't win every time; care to try again?' (y/n)").lower().strip()
+                else:
+                    use_item(inventory, "gold", bet)
+                    print("After looking at the results of the coin flip, with a look of happiness, the man takes your money and pockets it.")
+                    break
+            else:
+                print("'I suppose now everyone likes to gamble, carry on then.' You head back to the village entrance as you ponder what to do next.")
         #take any damage or  healing
         if result.get("hp_mod"):
             if result.get("hp_mod")>0:
@@ -53,6 +138,7 @@ while current_scene != "Game Over":
                 health = take_damage(health, result.get("hp_mod"))
                 if health <=0:
                     current_scene = "Game Over"
+                    continue
         #updates karma
         karma += result.get("karma_mod", 0)
         #updates bear flag if needed
@@ -84,6 +170,4 @@ while current_scene != "Game Over":
             intro = True
         elif result["next_scene"] != None:
             current_scene = result["next_scene"]
-            intro = True
-    elif target == "inventory" and action == "inspect":
-        display_inventory(inventory)
+            intro = True    
