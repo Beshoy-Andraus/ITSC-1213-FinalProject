@@ -28,11 +28,16 @@ while current_scene != "Game Over":
     print_health(health)
     #prints scene intro
     if intro == True:
-        print("\n" + things[current_scene]["intro"])
-        intro = False
+        if bear and "intro_bear" in things[current_scene]:
+            print("\n"+things[current_scene]["intro_bear"])
+        else:
+            print("\n" + things[current_scene]["intro"])
+            intro = False
     #get players next action
     user_in = input("\nWhat would you like to do? ")
     action, target = decode(user_in, things, current_scene)
+    if current_scene == "bear_revenge" and target == "bear":
+        target = "bear_revenge"
     result = None
     #loop for part 2 of the game
     if current_scene == "village" and target in things["village"]:
@@ -51,10 +56,18 @@ while current_scene != "Game Over":
         #handles bear situations
     elif target == "inventory" and action == "inspect":
         display_inventory(inventory)
+    #eating
+    elif action == "eat" and target in ("apple", "bread", "pie"):
+        if target in inventory and inventory[target][1] > 0:
+            use_item(inventory, target, 1)
+            health = restore_health(max_health, health, things[target]["eat"]["hp_mod"])
+            print(f"You eat the {target}.")
+        else:
+            print(f"You dont have any {target}")
     if result:
         if bear and "lines_bear" in result:
             print(result["lines_bear"])    
-        else:
+        elif result.get("lines"):
             print(result["lines"])
         #handles old lady interaction if talk
         if result.get("lady_supplies"):
@@ -123,7 +136,7 @@ while current_scene != "Game Over":
                 flip = random.choice(["heads", "tails"])
                 if guess == flip:
                     inventory["gold"][1]+=bet
-                    answer = input("After looking at the results of the coin flip, with a look of annoyance, the man hands you double your money back. 'Ah, I suppose I can't win every time; care to try again?' (y/n)").lower().strip()
+                    answer = input("After looking at the results of the coin flip, with a look of annoyance, the man hands you double your money back. 'Ah, I suppose I can't win every time; care to try again?' (y/n) ").lower().strip()
                 else:
                     use_item(inventory, "gold", bet)
                     print("After looking at the results of the coin flip, with a look of happiness, the man takes your money and pockets it.")
@@ -141,6 +154,55 @@ while current_scene != "Game Over":
                     continue
         #updates karma
         karma += result.get("karma_mod", 0)
+        #cliff roll
+        if result.get("climb_chance"):
+            if random.choice([True, False]):
+                print("You climb the mountain, and manage to reach the top. You see the emerald sword right in front of you in a stone.")
+                current_scene = "sword"
+                intro = True
+            else:
+                print("You attempt to climb the mountain, but fall halfway. You get badly injured in the fall, losing 5 hp.")
+                health = take_damage(health, -5)
+                if health <= 0:
+                    current_scene = "Game Over"
+                    continue
+                else:
+                    print("You take the long way around and enter the forest once more.")
+                    current_scene = "child"
+                    intro = True
+        #golem interactions
+        if result.get("golem_fight"):
+            if sword_upgrade:
+                print("After countless strikes you find an exposed, emerald colored crystal on the back of the golem. You strike it, and then a giant flash of light shoots from its back. The golem evaporates into ashes under the beaming sun. Past it, you see the golden glow of the sword. take 4 damage")
+                health = take_damage(health, -4)
+                if health <= 0:
+                    current_scene = "Game Over"
+                    continue
+                current_scene = "sword"
+                intro = True
+            else:
+                print("Your blade doesnt seem to be sharp enough to hurt the stone golem, it attacks you dealing 4 damage.")
+                health = take_damage(health, -4)
+                if health <= 0:
+                    current_scene = "Game Over"
+                    continue
+        if result.get("golem_run"):
+            if random.choice([True, False]):
+                print("You manage to evade the golem, and charge towards the sword.")
+                current_scene = "sword"
+                intro = True
+            else:
+                print("The golem catches you, knocking you back to where you came from & retaking its guarding position (-3 health).")
+                health = take_damage(health, -3)
+                if health <= 0:
+                    current_scene = "Game Over"
+                    continue
+        #final sword check
+        if result.get("sword_ending"):
+            if karma >= 0:
+                print("You grasp the sword.. After 2 firm pulls, you manage to pull it out of the ground! The blade shines beautifully in your hands. You’ve completed your adventure!")
+            else:
+                print("You grasp the sword, and give it two hard pulls. It won’t budge. You try again and again but the sword seems stubborn. You become desperate, place two feet on either side, lean back, and pull as hard as you can. You pull until your arms go numb. You then grow tired, and fall flat on your back. As you lay, your overcome with massive guilt from every shameful action you’ve taken up to this point. Maybe the blade doesn’t choose you. Maybe you never deserved it. Sorrowfully, you walk back the way you came, though with a slight hope that one day, the time could come for you to weld it.")
         #updates bear flag if needed
         if "bear" in result:
             bear = result["bear"]
@@ -162,12 +224,15 @@ while current_scene != "Game Over":
                 current_scene = result["next_scene"]
                 intro = True
         #changes scene if not
-        elif result["next_scene"] == "bush":
+        elif bear and "next_scene_bear" in result:
+            current_scene = result["next_scene_bear"]
+            intro = True
+        elif result.get("next_scene") == "bush":
             if bear:
                 current_scene = "bear"
             else:
                 current_scene = "rabbit"
             intro = True
-        elif result["next_scene"] != None:
+        elif result.get("next_scene") != None:
             current_scene = result["next_scene"]
             intro = True    

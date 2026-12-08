@@ -13,3 +13,5 @@ def display_inventory(dictionary: dict):
 #uses an item
 def use_item(dictionary: dict, item: str, count: int):
     dictionary[item][1] -= count
+    if dictionary[item][1] <= 0:
+        deletefrominventory(dictionary, item)

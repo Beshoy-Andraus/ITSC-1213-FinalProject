@@ -155,8 +155,8 @@ things = {
             "next_scene": "tavern"
         },
         "leave": {
-            "You leave the village and continue onto your quest."
-            "next_scene": "cliffs"
+            "lines": "You leave the village and continue onto your quest.",
+            "next_scene": "cliff"
         }
     },
     "blacksmith":{
@@ -175,9 +175,13 @@ things = {
             "next_scene": "village"
         },
         "leave": {
-                    "lines": "You head back to the village entrance as you ponder what to do next.",
-                    "next_scene": "village"
-        }
+            "lines": "You head back to the village entrance as you ponder what to do next.",
+            "next_scene": "village"
+        },
+        "inspect": {
+            "lines": "You meet the kind shop owners eyes.",
+            "next_scene": "village"
+        },
     },
     "baker": {
         "intro": "'Well, hello there, young traveler. Can I interest you in anything? Before you is his stall with \napples (restores 1 hp, costs 1 gold) \nbread (restores 3 hp, costs 2 gold) \nmeat pies (restores 5 hp, cost 3 gold). (type leave to leave)",
@@ -214,13 +218,17 @@ things = {
             "baker_banned": True,
             "next_scene": "village"
         },
+        "inspect": {
+            "lines": "You meet the kind shop owners eyes.",
+            "next_scene": "village"
+        },
         "leave": {
             "lines": "You head back to the village entrance as you ponder what to do next.",
             "next_scene": "village"
         }
     },
     "tavern": {
-        "intro": "You walk in to see a lone man standing in front of a table.\n“Ah, traveler, tell me, would you perhaps like to gamble?” (y/n)",
+        "intro": "You walk in to see a lone man standing in front of a table.",
         "talk": {
             "lines": "'Ah, traveler, tell me, would you perhaps like to gamble?' (y/n)",
             "tavern_gamble": True,
@@ -235,6 +243,10 @@ things = {
         "leave": {
             "lines": "You head back to the village entrance as you ponder what to do next.",
             "next_scene": "village"
+        },
+        "inspect": {
+            "lines": "You look around the dimly lit tavern",
+            "next_scene": None
         }
     },
     "bread": {"eat":{"hp_mod": 3}},
@@ -313,7 +325,7 @@ things = {
             "lines": "You swallow your fears & uncertainties, weild your sword and strike the golem. Your initial attempts at striking the golem prove ineffective, and you take a direct hit from his fist.",
             "hp_mod": -4,
             "golem_fight": True,
-            "next_scene": "sword"
+            "next_scene": None
         },
         "run": {
             "lines": "You swiftly attempt to run past the golem.",
