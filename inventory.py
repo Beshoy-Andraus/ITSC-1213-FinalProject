@@ -3,6 +3,9 @@
 def addtoinventory(dictionary: dict, key, value):
     dictionary[key] = value
 
+def deletefrominventory(dictionary: dict, key):
+    dictionary.pop(key, None)
+    return dictionary
 tools = {}
 # KEEP DURABILITY
 addtoinventory(tools, "pickaxe", ["A simple tool, could be used for woodcutting, but maybe combat", 10])
