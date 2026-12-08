@@ -52,7 +52,7 @@ things = {
             "bear": False
         },
         "talk": {
-            "lines": "You attempt to talk to the black bear, and against all reason, it responds. 'HOW DARE YOU HURT THE OLD HAG!' it screams as it rams you against a tree, knocking you unconscious; you awake a few hours later you awake, your back aching as you have taken 3 damage; the bear is nowhere to be found. You get up and head deeper into the woods.",
+            "lines": "You attempt to talk to the black bear, and against all reason, it responds. 'HOW DARE YOU HURT THE OLD HAG!' it screams as it rams you against a tree, knocking you unconscious; you awake a few hours later, your back aching as you have taken 3 damage; the bear is nowhere to be found. You get up and head deeper into the woods.",
             "hp_mod": -3,
             "next_scene": "lumberjack"
         },
