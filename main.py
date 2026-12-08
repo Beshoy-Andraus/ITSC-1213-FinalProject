@@ -270,7 +270,7 @@ while current_scene not in ("Game Over", "victory"):
 if current_scene == "victory":
     print("\n==================================Victory==================================")
 else:
-    print("\n================================+Game Over=================================")
+    print("\n=================================Game Over=================================")
 
 
 input("\nPress Enter to exit...")
