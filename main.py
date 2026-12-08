@@ -23,8 +23,36 @@ inventory = {}
 #add starter items to inventory
 addtoinventory(inventory, "sword", ["You had this sword for a while. It aged a bit, but it gets the job done", 999])
 addtoinventory(inventory, "gold", ["Can be used for trading", 5])
+
+
+#main menu
+print("===============================================================")
+print("                   THE EMERALD MOUNTAIN                        ")
+print("===============================================================")
+while True:
+    print("Type 1 to start a new game")
+    print("Type 2 to learn how to play")
+    print("Type 3 to quit")
+    choice = input(" ").strip
+    if choice == 1:
+        print("Legend has it a sword was hidden at the peak of the emerald mountain, many a adventurer have attempted this journey but none have succeded, today you try.")
+        break
+    elif choice == 2:
+        print("there are a few main commands, talk, fight, pet, slap, climb, eat, view, and run.")
+        print("type any phrase you wish to make an action, so long as it contains some varryation of these words (for the most part so long as it means the same thing it is fine) and some valid target.")
+        print("Have Fun!")
+    elif choice == 3:
+        print("\nGoodbye")
+        exit()
+    else:
+        print("input not understood, please only enter 1, 2, or 3.")
+
+
+
+
+
 #keeps the game loop working so long as the game hasnt ended
-while current_scene != "Game Over":
+while current_scene not in ("Game Over", "victory"):
     print_health(health)
     #prints scene intro
     if intro == True:
@@ -201,8 +229,10 @@ while current_scene != "Game Over":
         if result.get("sword_ending"):
             if karma >= 0:
                 print("You grasp the sword.. After 2 firm pulls, you manage to pull it out of the ground! The blade shines beautifully in your hands. You’ve completed your adventure!")
+                current_scene == "victory"
             else:
                 print("You grasp the sword, and give it two hard pulls. It won’t budge. You try again and again but the sword seems stubborn. You become desperate, place two feet on either side, lean back, and pull as hard as you can. You pull until your arms go numb. You then grow tired, and fall flat on your back. As you lay, your overcome with massive guilt from every shameful action you’ve taken up to this point. Maybe the blade doesn’t choose you. Maybe you never deserved it. Sorrowfully, you walk back the way you came, though with a slight hope that one day, the time could come for you to weld it.")
+                current_scene == "Game Over"
         #updates bear flag if needed
         if "bear" in result:
             bear = result["bear"]
@@ -235,4 +265,11 @@ while current_scene != "Game Over":
             intro = True
         elif result.get("next_scene") != None:
             current_scene = result["next_scene"]
-            intro = True    
+            intro = True
+if current_scene == "victory":
+    print("\n==================================Victory==================================")
+else:
+    print("\n==================================Victory==================================")
+
+
+input("\nPress Enter to exit...")
