@@ -1,0 +1,27 @@
+#words the game ignores
+filler = {"i", "me", "my", "the", "a", "an", "this", "that", "some", "to", "at", "with", "on", "in", "into", "from", "for", "of", "around", "away", "up", "am", "want", "try", "going", "go", "just", "please"}
+#any and all variations of the action words
+actions = {"leave": "leave", "purchase":"buy", "buy":"buy", "climb": "climb", "scale":"climb","run":"run","sprint":"run","dash":"run","speak":"talk","chat":"talk", "talk":"talk","chomp":"eat","eat":"eat","devour":"eat","fight":"fight","battle":"fight","swing":"fight","slash":"fight","strike":"fight","stab":"fight","hit":"fight","attack":"fight","inspect":"inspect","consume":"inspect","examine":"inspect","view":"inspect","look":"inspect","examine":"inspect", "pet":"pet", "slap":"slap"}
+#a simple way of turning any plural words into their singular forms
+alies = {
+    "goblins" : "goblin",
+    "apples": "apple",
+    "pies": "pie"
+}
+
+def decode(line: str, things, default_target):
+    current_action = None
+    target = None
+    for word in line.lower().split():
+        if word in filler:
+            pass
+        elif word in actions and current_action is None:
+            current_action = actions[word]
+        else:
+            singular = alies.get(word, word)
+            if singular in things and target is None:
+                target = singular
+    #backup in case the user types just run or some variation of it
+    if target == None and (current_action == "run" or current_action == "leave"):
+        target = default_target
+    return current_action, target

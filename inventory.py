@@ -17,6 +17,3 @@ def display_inventory(dictionary: dict):
 #uses an item
 def use_item(dictionary: dict, item: str, count: int):
     dictionary[item][1] -= count
-display_inventory(tools)
-use_item(tools, "gold", 3)
-display_inventory(tools)
