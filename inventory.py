@@ -10,39 +10,13 @@ tools = {}
 # KEEP DURABILITY
 addtoinventory(tools, "sword", ["You had this sword for a while. It aged a bit, but it gets the job done", 999])
 addtoinventory(tools, "gold", ["Can be used for trading", 5])
-
-# CREATES CONDITIONALS THAT MUST BE MET FOR ITEM INFORMATION FUNCTION TO WORK WHEN INPUTTING AN ITEM NAME
-# IF THE ITEM NAME CANNOT BE FOUND IN THE DICTIONARY, THIS WILL RETURN "item not found"
-def itemnamer(dictionary: dict, key):
-    if key not in dictionary:
-        return "item not found"
-    return key
-# PRINTS OUT ITEM NOT FOUND IF FUNCTION FAILS        
-item = itemnamer(tools, input("Enter the name of your item: "))
-if item == "item not found":
-    print(item)
-
-# CREATES CONDITIONALS THAT MUST BE MET FOR ITEM INFORMATION FUNCTION TO WORK WHEN INPUTTING WHAT INFORMATION USER WANTS ABOUT ITEM
-# IF THE INDEX THE USER INPUTS IS NOT IN THE KEY THE USER SELECTED, FUNCTION WILL RETURN IT NOT BEING A VALID DESCRIPTOR
-def descriptor(dictionary: dict, targetvalue):
-    if targetvalue == "0":
-        targetvalue = 0
-    elif targetvalue == "1":
-        targetvalue = 1
-    else:
-        return "That's not a valid descriptor"
-    return targetvalue
-#THIS FUNCTION WILL ONLY RUN IF ITEM FUNCTION DIDNT FAIL
-if item != "item not found":
-    descriptor = descriptor(tools, input("What information would you like to know about this item? (0 for item description, 1  for item durability: "))
-    # THIS WILL PRINT WHAT DESCRIPTOR FUNCTION RETURNED IF IT FAILED
-    if descriptor == "That's not a valid descriptor":
-        print(descriptor)
-
-# THIS RETURNS THE INFORMATION THE USER ASKED FOR BASED ON INFORMATION INPUTTED FROM PREVIOUS FUNCTIONS       
-def iteminformation(dictionary: dict, key, targetvalue):
-    return dictionary[key][targetvalue]
-
-# THE ITEMINFORMATION FUNCTION WILL ONLY RUN IF INFO FROM PREVIOUS FUNCTIONS IS VALID
-if item != "item not found" and descriptor != "That's not a valid descriptor":
-    print(iteminformation(tools, item, descriptor))
+#display items
+def display_inventory(dictionary: dict):
+    for i in dictionary:
+        print(i, "|", dictionary[i][0], "|", "uses:", dictionary[i][1])
+#uses an item
+def use_item(dictionary: dict, item: str, count: int):
+    dictionary[item][1] -= count
+display_inventory(tools)
+use_item(tools, "gold", 3)
+display_inventory(tools)

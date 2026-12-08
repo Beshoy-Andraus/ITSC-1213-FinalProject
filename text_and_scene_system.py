@@ -22,6 +22,12 @@ things = {
             "karma_mod": -4,
             "next_scene": "bush",
             "bear": True
-            }         
+            },
+        "Run": {
+            "lines": "You look at the old lady with caution before quickly running past her house and going into the forest; as you do, you glance back and see a look of confusion and sadness as yet another traveler runs away from her in fear.",
+            "next_scene": "bush",
+            "bear": True
+        },
+        
     }
 }
