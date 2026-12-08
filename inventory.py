@@ -8,12 +8,8 @@ def deletefrominventory(dictionary: dict, key):
     return dictionary
 tools = {}
 # KEEP DURABILITY
-addtoinventory(tools, "pickaxe", ["A simple tool, could be used for woodcutting, but maybe combat", 10])
 addtoinventory(tools, "sword", ["You had this sword for a while. It aged a bit, but it gets the job done", 999])
-addtoinventory(tools, "armor", ["Protects you from damage taken by any enemies or threats you may face during your travels.", 10])
-addtoinventory(tools, "health potion", ["Adds to your health when its low. One time use.", 1, 5])
-addtoinventory(tools, "food", ["Adds to your health when its low. One time use.", 1])
-addtoinventory(tools, "gold", ["Can be used for trading", 1])
+addtoinventory(tools, "gold", ["Can be used for trading", 5])
 
 # CREATES CONDITIONALS THAT MUST BE MET FOR ITEM INFORMATION FUNCTION TO WORK WHEN INPUTTING AN ITEM NAME
 # IF THE ITEM NAME CANNOT BE FOUND IN THE DICTIONARY, THIS WILL RETURN "item not found"
