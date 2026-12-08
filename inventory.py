@@ -6,10 +6,6 @@ def addtoinventory(dictionary: dict, key, value):
 def deletefrominventory(dictionary: dict, key):
     dictionary.pop(key, None)
     return dictionary
-tools = {}
-# KEEP DURABILITY
-addtoinventory(tools, "sword", ["You had this sword for a while. It aged a bit, but it gets the job done", 999])
-addtoinventory(tools, "gold", ["Can be used for trading", 5])
 #display items
 def display_inventory(dictionary: dict):
     for i in dictionary:

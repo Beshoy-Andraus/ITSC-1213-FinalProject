@@ -138,5 +138,103 @@ things = {
             "combat": True,
             "next_scene": "village"
         }
+    },
+    "inventory": {"inspect":{}},
+    "village": {
+        "intro": "Upon standing in the entrance of the village, you see a sprawling market hub. Many market-goers walk the streets looking at the various stalls. \nSee the blacksmith \nSee the baker \nGo to the tavern \nLeave the village and continue to the sword",
+        "blacksmith": {
+            "lines": "You walk over to the blacksmith's stall.",
+            "next_scene": "blacksmith"
+        },
+        "baker": {
+            "lines": "You walk over to the baker's stall.",
+            "next_scene": "baker"
+        },
+        "tavern": {
+            "lines": "You enter the tavern.",
+            "next_scene": "tavern"
+        },
+        "leave": {
+            "You leave the village and continue onto your quest."
+            "next_scene": "cliffs"
+        }
+    },
+    "blacksmith":{
+        "intro": "'Well, hello there, young traveler.' (type leave to leave)",
+        "talk": {
+            "lines": "",
+            "blacksmith_upgrade": True,
+            "next_scene": "village"
+        },
+        "fight": {
+            "lines": "Ss the blacksmith looks at you waiting, you unsheath your sword, and in one smooth motion you cut his head right off his body. As it falls, his eyes are those of shock; the people around you begin screaming, and before you can run away, you see the village guards moving towards you. They grab you by the arms, put you in handcuffs and take you to the prison.",
+            "next_scene": "Game Over"
+        },
+        "run": {
+            "lines": "Upon meeting his eyes, you turn and get away as fast as you can back to the village entrance; the people around you look at you in confusion.",
+            "next_scene": "village"
+        },
+        "leave": {
+                    "lines": "You head back to the village entrance as you ponder what to do next.",
+                    "next_scene": "village"
+        }
+    },
+    "baker": {
+        "intro": "'Well, hello there, young traveler. Can I interest you in anything? Before you is his stall with \napples (restores 1 hp, costs 1 gold) \nbread (restores 3 hp, costs 2 gold) \nmeat pies (restores 5 hp, cost 3 gold). (type leave to leave)",
+        "talk": {
+            "lines": "",
+            "baker_talk": True,
+            "next_scene": None
+        },
+        "apple": {
+            "lines": "You hand over 1 gold and take an apple. You head back to the village entrance as you ponder what to do next.",
+            "buy_item": ("apple", 1, 1),
+            "next_scene": "village"
+        },
+        "bread": {
+            "lines": "You hand over 2 gold and take 1 bread. You head back to the village entrance as you ponder what to do next.",
+            "buy_item": ("bread", 1, 2),
+            "next_scene": "village"
+        },
+        "pie": {
+            "lines": "You hand over 3 gold and take 1 pie. You head back to the village entrance as you ponder what to do next.",
+            "buy_item": ("pie", 1, 3),
+            "next_scene": "village"
+        },
+        "fight": {
+            "lines": "As the baker looks at you waiting, you unsheath your sword, and in one smooth motion you cut his head right off his body. As it falls, his eyes are those of shock; the people around you begin screaming, and before you can run away, you see the village guards moving towards you. They grab you by the arms, put you in handcuffs and take you to the prison.",
+            "next_scene": "Game Over"
+        },
+        "run": {
+            "lines": "Upon meeting his eyes, you turn and get away as fast as you can back to the village entrance; the people around you look at you in confusion.",
+            "next_scene": "village"
+        },
+        "slap": {
+            "lines": "The baker looks at you with a look of anger in his eyes, “GET OUT AND DONT COME BACK!” You head back to the village entrance as you ponder what to do next.",
+            "baker_banned": True,
+            "next_scene": "village"
+        },
+        "leave": {
+            "lines": "You head back to the village entrance as you ponder what to do next.",
+            "next_scene": "village"
+        }
+    },
+    "tavern": {
+        "intro": "You walk in to see a lone man standing in front of a table.\n“Ah, traveler, tell me, would you perhaps like to gamble?” (y/n)",
+        "talk": {
+            "lines": "'Ah, traveler, tell me, would you perhaps like to gamble?' (y/n)",
+            "tavern_gamble": True,
+            "next_scene": "village"
+        },
+        "slap": {
+            "lines": "He looks at you with tears in his eyes, 'I suppose I deserve that for all the people I’ve scammed” he hands over 8 gold and leaves the village. You head back to the village entrance as you ponder what to do next.'",
+            "gold_mod": 8,
+            "tavern_closed": True,
+            "next_scene": "village"
+        },
+        "leave": {
+            "lines": "You head back to the village entrance as you ponder what to do next.",
+            "next_scene": "village"
+        }
     }
 }
