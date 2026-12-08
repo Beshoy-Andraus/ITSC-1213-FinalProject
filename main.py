@@ -33,7 +33,7 @@ while True:
     print("Type 1 to start a new game")
     print("Type 2 to learn how to play")
     print("Type 3 to quit")
-    choice = input(" ").strip
+    choice = int(input(" ")).strip
     if choice == 1:
         print("Legend has it a sword was hidden at the peak of the emerald mountain, many a adventurer have attempted this journey but none have succeded, today you try.")
         break
